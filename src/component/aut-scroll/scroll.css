@@ -1,0 +1,79 @@
+.scroll-wrapper {
+  height: fit-content;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  padding: 16px 0;
+}
+
+.scroll-content {
+  height: 100%;
+  display: inline-flex;
+  gap: 1rem;
+  width: max-content;
+  animation: scrollLeft 40s linear infinite;
+}
+
+.card {
+  width: 417px;
+  height: 280px;
+  background-color: transparent;
+  border: transparent;
+  cursor: pointer;
+}
+
+.card img {
+  width: 417px;
+  height: 236px;
+  object-fit: cover;
+}
+
+.card .caption {
+  margin: 0;
+  padding-top: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+}
+/* tablet */
+@media (max-width: 999px) {
+  .card {
+    width: 286px;
+    height: 225px;
+  }
+
+  .card img {
+    width: 286px;
+    height: 181px;
+  }
+
+  .card .caption {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+/* mobile */
+@media (max-width: 768px) {
+  .card {
+    width: 238px;
+    height: 160px;
+  }
+
+  .card img {
+    width: 238px;
+    height: 134px;
+  }
+
+  .card .caption {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,18 @@
+@media (max-width: 767.98px) {
+  .accordion.d-md-none .accordion-item {
+    border: none;
+    border-bottom: 1px solid #dee2e6; /* Bootstrap's default light gray */
+    background-color: transparent;
+  }
+
+  .accordion.d-md-none .accordion-button {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .accordion.d-md-none .accordion-button:not(.collapsed) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}

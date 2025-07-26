@@ -1,0 +1,26 @@
+.carousel-wrapper {
+  height: fit-content;
+  padding: 16px 0;
+}
+
+.custom-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.custom-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #6b7280;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.custom-indicators button:hover,
+.custom-indicators button.active {
+  background-color: #1f2937;
+}

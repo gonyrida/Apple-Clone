@@ -1,0 +1,87 @@
+/* Icon size */
+.icon-24 {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===========================
+   Mobile Fullscreen Dropdown
+=========================== */
+.mobile-dropdown {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: white;
+  z-index: 1050;
+  overflow-y: auto;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-dropdown.show {
+  display: block;
+}
+
+.mobile-dropdown-inner {
+  padding-top: 1rem;
+}
+
+.mobile-dropdown .nav-link {
+  display: block;
+  padding: 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+}
+
+/* ===========================
+   Desktop Full-Width Dropdown
+=========================== */
+
+/* Wrap <li> in this container to detect hover area */
+.dropdown-container {
+  position: relative;
+}
+
+.header-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100vw;
+  background-color: white;
+  display: none;
+  z-index: 100;
+  border-top: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  animation: dropdown-fade 0.2s ease;
+}
+
+.dropdown-container:hover .header-dropdown-menu {
+  display: block;
+}
+
+@keyframes dropdown-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: dropdown content links */
+.header-dropdown-menu a {
+  color: #000;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.25rem;
+}
+
+.header-dropdown-menu a:hover {
+  text-decoration: underline;
+}
