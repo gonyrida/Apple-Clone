@@ -3,3 +3,7 @@ import "./hero-banner/hero-banner";
 import "./carousel/carousel";
 import "./aut-scroll/scroll";
 import "./footer/footer";
+import "./scroll-component/scrollcomponent";
+import "./arrow-button/arrow-button";
+import "./cart/cart";
+import "./simple-cart/simple-cart";

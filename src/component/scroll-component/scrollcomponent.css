@@ -1,0 +1,68 @@
+scroll-component,
+.scroll-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  gap: 0.5rem;
+}
+
+scroll-component .items {
+  display: flex;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-left: 48px;
+}
+
+scroll-component .items::-webkit-scrollbar {
+  display: none;
+}
+
+.items-full-width {
+  flex: 0 0 auto;
+  width: 136px;
+  height: 148px;
+  padding: 18px 8px 16px;
+  text-align: center;
+}
+
+.img-full {
+  width: 120px;
+  height: 78px;
+  display: block;
+  margin: 0 auto 0.3rem;
+}
+
+.arrow {
+  width: 56px;
+  height: 56px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #9c9c9e50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border: none;
+  padding: 0 20px;
+}
+
+.left-arrow {
+  left: 0;
+}
+
+.right-arrow {
+  right: 0;
+}
+
+.left-arrow img {
+  transform: rotate(180deg);
+}
+.hidden {
+  display: none !important;
+}

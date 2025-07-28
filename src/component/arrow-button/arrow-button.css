@@ -1,0 +1,58 @@
+.arrow {
+  width: 56px;
+  height: 56px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #9c9c9e50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.left-arrow {
+  left: 0;
+}
+
+.right-arrow {
+  right: 0;
+}
+
+.left-arrow .arrow-img {
+  transform: rotate(180deg);
+}
+
+.right-arrow .arrow-img {
+  transform: rotate(0deg);
+}
+
+.arrow.hidden {
+  display: none;
+}
+
+/* Ensure the container is scrollable */
+#cardContainer {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+  position: relative;
+  gap: 16px;
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+#cardContainer::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+
+/* Ensure parent container supports absolute positioning of arrows */
+.d-flex.align-items-center {
+  position: relative;
+  width: 100%;
+}

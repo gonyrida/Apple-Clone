@@ -1,0 +1,24 @@
+.cart-content {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 400px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.subtitle {
+  background: linear-gradient(90deg, #007aff, #ff2d55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+}
+.cart-content p,
+.cart-content h5,
+.cart-content h6 {
+  white-space: normal; /* allow wrapping */
+  overflow-wrap: break-word; /* break long words */
+  word-break: break-word; /* support in older browsers */
+}

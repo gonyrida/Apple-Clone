@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./src/assets/icons/icon-logo.ico"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Store</title>
+    <link rel="stylesheet" href="../src/css/store.css" />
+  </head>
+  <body style="background-color: #f5f5f7">
+    <header-component></header-component>
+    <!-- text -->
+    <dev class="description bg-white d-flex justify-content-center p-2">
+      <p>
+        For a limited time, shop tax-free bron select products in certain states
+        — online and in-store.
+      </p>
+      <a href="#" class="text-decoration-none"> Learn more</a>
+    </dev>
+    <!-- flex -->
+    <div class="p-5 p-3 d-block d-md-flex justify-content-between">
+      <h1 class="text-muted">
+        <strong class="text-black">Store.</strong> The best way to buy <br />the
+        products you love.
+      </h1>
+      <div class="d-block">
+        <div class="d-flex">
+          <img
+            src="../src/assets/images/avatar/avatar1.jpeg"
+            style="width: 35px; height: 35px"
+            alt=""
+          />
+          <div class="d-block" style="padding: 0 0 0 12px">
+            <p class="text-bold">Need shopping help?</p>
+            <div class="d-flex">
+              <a class="text-samll" href="#">Ask a Specialist</a>
+              <img
+                src="../src/assets/icons/arrow.svg"
+                style="width: 20px; height: 25px; rotate: 45deg"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+        <div class="d-flex">
+          <img
+            src="../src/assets/icons/logo.png"
+            style="width: 35px; height: 35px"
+            alt=""
+          />
+          <div class="d-block" style="padding: 0 0 0 12px">
+            <p class="text-bold">Need shopping help?</p>
+            <div class="d-flex">
+              <a class="text-samll" href="#">find one near you</a>
+              <img
+                src="../src/assets/icons/arrow.svg"
+                style="width: 20px; height: 25px; rotate: 45deg"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- scroll with mouse and button -->
+    <scroll-component></scroll-component>
+    <!-- Cart -->
+    <h3>The latest. Take a look at what’s new, right now.</h3>
+    <div class="d-flex align-items-center">
+      <arrow-button direction="left" id="arrowLeft"></arrow-button>
+      <div class="p-5 d-flex px-5" id="cardContainer">
+        <promo-card
+          subtext=""
+          title="iPhone 16 Pro"
+          subtitle="Apple Intelligence"
+          price="From $999 or $41.62/mo. for 24 mo.*"
+          bg-image="../src/assets/images/store/store-card-40-iphone-16-pro-202409_GEO_US.jpeg"
+          text-color="#fff"
+        ></promo-card>
+        <promo-card
+          title="MacBook Air"
+          subtext=""
+          subtitle="Apple Intelligence"
+          price="
+            From $999 or $83.25/mo. per month  for 12 mo.months "
+          bg-image="../src/assets/images/store/store-card-40-macbook-air-202503.jpeg"
+        ></promo-card
+        ><promo-card
+          title="Save on Mac and iPad for college, <br> choose AirPods or an eligible <br> accessory."
+          subtitle=""
+          subtext="LIMITED_TIME OFFER"
+          price=""
+          bg-image="../src/assets/images/store/store-card-40-bts-offer-featured-202505.jpeg"
+        ></promo-card>
+        <promo-card
+          title="iPad Air"
+          subtext=""
+          subtitle="Apple Intelligence"
+          price="From $999 or $41.62/mo. for 24 mo.*"
+          bg-image="../src/assets/images/store/store-card-40-ipad-air-202503.jpeg"
+        ></promo-card
+        ><promo-card
+          title="Apple Watch Series 10"
+          subtext=""
+          subtitle="Apple Intelligence"
+          price="From $999 or $41.62/mo. for 24 mo.*"
+          bg-image="../src/assets/images/store/store-card-40-watch-s10-202409.jpeg"
+        ></promo-card>
+        <promo-card
+          title="iPad"
+          subtitle="Apple Intelligence"
+          subtext=""
+          price="From $999 or $41.62/mo. for 24 mo.*"
+          bg-image="../src/assets/images/store/store-card-40-ipad-202503.jpeg"
+        ></promo-card>
+        <!-- Add more promo-card elements as needed -->
+      </div>
+      <arrow-button direction="right" id="arrowRight"></arrow-button>
+    </div>
+
+    <h3>Help is here. Whenever and however you need it.</h3>
+    <div class="d-flex align-items-center">
+      <arrow-button direction="left" id="arrowLeft"></arrow-button>
+      <div class="p-5 d-flex px-5" id="cardContainer">
+        <promo-card
+          subtext="APPLE SPECIALIST"
+          title="Shop one on one with a Specialist. <br> Online or in a store"
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-help-202506.jpeg"
+          text-color=""
+        ></promo-card
+        ><promo-card
+          subtext=""
+          title="Shop with a Specialist over <br> video."
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-video-202409.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="TODAY AT APPLE"
+          title="Explore Apple Intelligence"
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-TAA-202310.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="PERSONAL SETUP"
+          title="Set up your new device with help from a Specialist."
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-personal-setup-202408_GEO_US.jpeg"
+          text-color=""
+        ></promo-card>
+      </div>
+      <arrow-button direction="right" id="arrowRight"></arrow-button>
+    </div>
+    <div class="row">
+      <div class="col-4">
+        <icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span> </icon-card
+        ><icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span>
+        </icon-card>
+      </div>
+      <div class="col-4">
+        <icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span> </icon-card
+        ><icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span>
+        </icon-card>
+      </div>
+      <div class="col-4">
+        <icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span> </icon-card
+        ><icon-card
+          icon=' <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="#000"
+            d="M2.27 19.27q-.518 0-.894-.377T1 18h3.616q-.691 0-1.153-.462T3 16.384V5.616q0-.691.463-1.153T4.615 4h14.77q.69 0 1.152.463T21 5.616v10.769q0 .69-.463 1.153T19.385 18H23q0 .517-.376.893t-.893.376zm9.73-.5q.252 0 .434-.183t.182-.433t-.182-.434t-.434-.18t-.434.181t-.182.434t.182.433t.434.182M4.616 17h14.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T19.385 5H4.615q-.23 0-.423.192T4 5.616v10.769q0 .23.192.423t.423.192M4 17V5z"
+          />
+        </svg>'
+        >
+          I love <span style="color: black">black</span>
+          <span style="color: blue">Cambodia</span>
+        </icon-card>
+      </div>
+    </div>
+
+    <h3>Help is here. Whenever and however you need it.</h3>
+    <div class="d-flex align-items-center">
+      <arrow-button direction="left" id="arrowLeft"></arrow-button>
+      <div class="p-5 d-flex px-5" id="cardContainer">
+        <promo-card
+          subtext="APPLE SPECIALIST"
+          title="Shop one on one with a Specialist. <br> Online or in a store"
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-help-202506.jpeg"
+          text-color=""
+        ></promo-card
+        ><promo-card
+          subtext=""
+          title="Shop with a Specialist over <br> video."
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-video-202409.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="TODAY AT APPLE"
+          title="Explore Apple Intelligence"
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-TAA-202310.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="PERSONAL SETUP"
+          title="Set up your new device with help from a Specialist."
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-personal-setup-202408_GEO_US.jpeg"
+          text-color=""
+        ></promo-card>
+      </div>
+      <arrow-button direction="right" id="arrowRight"></arrow-button>
+    </div>
+
+    <h3>Help is here. Whenever and however you need it.</h3>
+    <div class="d-flex align-items-center">
+      <arrow-button direction="left" id="arrowLeft"></arrow-button>
+      <div class="p-5 d-flex px-5" id="cardContainer">
+        <promo-card
+          subtext="APPLE SPECIALIST"
+          title="Shop one on one with a Specialist. <br> Online or in a store"
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-help-202506.jpeg"
+          text-color=""
+        ></promo-card
+        ><promo-card
+          subtext=""
+          title="Shop with a Specialist over <br> video."
+          subtitle=""
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-specialist-video-202409.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="TODAY AT APPLE"
+          title="Explore Apple Intelligence"
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-TAA-202310.jpeg"
+          text-color=""
+        ></promo-card>
+        <promo-card
+          subtext="PERSONAL SETUP"
+          title="Set up your new device with help from a Specialist."
+          subtitle="come and try it for yourself in a free session at <br> the Apple Store."
+          price=""
+          bg-image="../src/assets/images/store/store-card-50-personal-setup-202408_GEO_US.jpeg"
+          text-color=""
+        ></promo-card>
+      </div>
+      <arrow-button direction="right" id="arrowRight"></arrow-button>
+    </div>
+    <footer-component>
+      <script type="application/json">
+        {
+          "footnotes": [
+            "1. Available for Qualified Purchasers only. Qualified Purchasers purchasing an eligible Mac/iPad (“Eligible Product”) with eligible AirPods/accessory (“Promotion Product”) from a Qualifying Location through September 30, 2025 will receive Promotion Savings (up to $199, not to exceed the price of the Promotion Product). Customers will be charged for all items in their cart, including the Promotion Product. Only one Promotion Product per Eligible Product per Qualified Purchaser. Offer subject to availability. While supplies last. Additional restrictions apply. View full offer terms here.",
+            "2. Visual intelligence is available in iOS 18.2 or later on iPhone 16, iPhone 16 Plus, iPhone 16 Pro, and iPhone 16 Pro Max; iOS 18.3 or later on iPhone 16e; and iOS 18.4 or later on iPhone 15 Pro and iPhone 15 Pro Max. Apple Intelligence must be on to use visual intelligence.",
+            "3. Hearing Aid and Hearing Test: The Hearing Aid feature has received FDA authorization. The Hearing Test and Hearing Aid features are supported on AirPods Pro 2 with the latest firmware paired with a compatible iPhone or iPad with iOS 18 or iPadOS 18 and later and are intended for people 18 years old or older. The Hearing Aid feature is also supported on a compatible Mac with macOS Sequoia and later. It is intended for people with perceived mild to moderate hearing loss.",
+            "Hearing Protection: The Hearing Protection feature works with AirPods Pro 2 with the latest firmware when paired with a compatible iPhone, iPad, or Mac with iOS 18, iPadOS 18, or macOS Sequoia and later. Feature is only available in the U.S. and Canada. See support.apple.com/120850 for total attenuation and more information. The Hearing Protection feature is not suitable for protection against extremely loud impulse sounds, such as gunfire, fireworks, or jackhammers, or against sustained sounds louder than 110 dBA.",
+            "4. Trade‑in values will vary based on the condition, year, and configuration of your eligible trade‑in device. Not all devices are eligible for credit. You must be at least the age of majority to be eligible to trade in for credit or for an Apple Gift Card. Trade‑in value may be applied toward qualifying new device purchase, or added to an Apple Gift Card. Actual value awarded is based on receipt of a qualifying device matching the description provided when estimate was made. Sales tax may be assessed on full value of a new device purchase. In‑store trade‑in requires presentation of a valid photo ID (local law may require saving this information). Offer may not be available in all stores, and may vary between in‑store and online trade‑in. Some stores may have additional requirements. Apple or its trade‑in partners reserve the right to refuse, cancel, or limit quantity of any trade‑in transaction for any reason. More details are available from Apple’s trade-in partner for trade‑in and recycling of eligible devices. Restrictions and limitations may apply.",
+            "To access and use all Apple Card features and products available only to Apple Card users, you must add Apple Card to Wallet on an iPhone or iPad that supports and has the latest version of iOS or iPadOS. Apple Card is subject to credit approval, available only for qualifying applicants in the United States, and issued by Goldman Sachs Bank USA, Salt Lake City Branch. Apple Payments Services LLC, a subsidiary of Apple Inc., is a service provider of Goldman Sachs Bank USA for Apple Card and Savings accounts. Neither Apple Inc. nor Apple Payments Services LLC is a bank.",
+            "If you reside in the U.S. territories, please call Goldman Sachs at 877-255-5923 with questions about Apple Card.",
+            "Learn more about how Apple Card applications are evaluated at support.apple.com/kb/HT209218.",
+            "Apple Intelligence is available in beta on all iPhone 16 models, iPhone 15 Pro, iPhone 15 Pro Max, iPad mini (A17 Pro), and iPad and Mac models with M1 and later, with Siri and device language set to the same supported language, as part of an iOS 18, iPadOS 18, and macOS Sequoia software update. Supported languages include English, French, German, Italian, Portuguese (Brazil), Spanish, Japanese, Korean, and Chinese (Simplified). More languages are coming over the course of the year, including Vietnamese. Some features may not be available in all regions or languages.",
+            "A subscription is required for Apple Arcade, Apple Fitness+, Apple Music, and Apple TV+.",
+            "Features are subject to change. Some features, applications, and services may not be available in all regions or all languages."
+          ],
+          "sections": [
+            {
+              "title": "Shop and Learn",
+              "items": [
+                "Store",
+                "Mac",
+                "iPad",
+                "iPhone",
+                "Watch",
+                "Vision",
+                "AirPods",
+                "TV & Home",
+                "AirTag",
+                "Accessories",
+                "Gift Cards"
+              ]
+            },
+            {
+              "title": "Apple Wallet",
+              "items": ["Wallet", "Apple Card", "Apple Pay", "Apple Cash"]
+            },
+            {
+              "title": "Account",
+              "items": [
+                "Manage Your Apple Account",
+                "Apple Store Account",
+                "iCloud.com"
+              ]
+            },
+            {
+              "title": "Entertainment",
+              "items": [
+                "Apple One",
+                "Apple TV+",
+                "Apple Music",
+                "Apple Arcade",
+                "Apple Fitness+",
+                "Apple News+",
+                "Apple Podcasts",
+                "Apple Books",
+                "App Store"
+              ]
+            },
+            {
+              "title": "Apple Store",
+              "items": [
+                "Find a Store",
+                "Genius Bar",
+                "Today at Apple",
+                "Group Reservations",
+                "Apple Camp",
+                "Apple Store App",
+                "Certified Refurbished",
+                "Apple Trade In",
+                "Financing",
+                "Carrier Deals at Apple",
+                "Order Status",
+                "Shopping Help"
+              ]
+            },
+            {
+              "title": "For Business",
+              "items": ["Apple and Business", "Shop for Business"]
+            },
+            {
+              "title": "For Education",
+              "items": [
+                "Apple and Education",
+                "Shop for K-12",
+                "Shop for College"
+              ]
+            },
+            {
+              "title": "For Healthcare",
+              "items": [
+                "Apple in Healthcare",
+                "Mac in Healthcare",
+                "Health on Apple Watch",
+                "Health Records on iPhone and iPad"
+              ]
+            },
+            {
+              "title": "For Government",
+              "items": ["Shop for Government", "Shop for Veterans and Military"]
+            },
+            {
+              "title": "Apple Values",
+              "items": [
+                "Accessibility",
+                "Education",
+                "Environment",
+                "Inclusion and Diversity",
+                "Privacy",
+                "Racial Equity and Justice",
+                "Supply Chain Innovation"
+              ]
+            },
+            {
+              "title": "About Apple",
+              "items": [
+                "Newsroom",
+                "Apple Leadership",
+                "Career Opportunities",
+                "Investors",
+                "Ethics & Compliance",
+                "Events",
+                "Contact Apple"
+              ]
+            }
+          ],
+          "bottomNote": "More ways to shop: Find an Apple Store or other retailer near you. Or call 1-800-MY-APPLE (1-800-692-7753).",
+          "copyright": "Copyright 2025 Apple Inc. All rights reserved",
+          "links": [
+            { "text": "Privacy Policy", "href": "#" },
+            { "text": "Terms of Use", "href": "#" }
+          ],
+          "location": "United States"
+        }
+      </script>
+    </footer-component>
+    <script type="module" src="../src/main.js"></script>
+    <script type="module" src="../src/component/index.js"></script>
+  </body>
+</html>
