@@ -1,0 +1,26 @@
+.dropdown {
+  height: 52px;
+  background-color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.text {
+  width: 50%!important;
+}
+.text-small {
+  text-decoration: none;
+  color: #000;
+}
+.content {
+  height: 400px;
+}
+.image  {
+  width: 50%;
+  object-fit: scale-down; /* Crop to fill the box */
+  object-position: left center; /* Focus center */
+}
+.image img{
+  width: 100%;
+  object-fit: scale-down; /* Crop to fill the box */
+  object-position: left center; /* Focus center */
+}
