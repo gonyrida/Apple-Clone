@@ -19,3 +19,45 @@ body {
   margin-left: 0;
   margin-right: auto;
 }
+.cart {
+  box-sizing: border-box;
+  width: 313px !important;
+  min-width: 313px;
+  height: 240px;
+  font-size: 24px;
+}
+
+.text {
+  overflow-wrap: break-word;
+  white-space: normal;
+  word-break: break-word;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.btn {
+  background-color: #f1f1f1;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #000 !important;
+}
+
+.btn:hover a {
+  color: #fff;
+}
+
+.btn a {
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+}
