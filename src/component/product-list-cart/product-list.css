@@ -1,0 +1,55 @@
+.product-card {
+  max-width: 300px !important;
+  height: 500px !important;
+  background-color: #fff;
+}
+
+.product-card img {
+  width: 230px;
+  height: 230px;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ccc;
+}
+.color-plus {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-title {
+  white-space: normal; /* allow wrapping */
+  text-overflow: unset;
+  word-break: break-word; /* for very long words */
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 17px;
+}
+
+.category-label {
+  color: #d04901;
+}
+
+.product-card-wrapper {
+  display: contents; /* Optional: lets <product-card> act as a container only */
+}
+.card-text {
+  font-size: 12px !important;
+}

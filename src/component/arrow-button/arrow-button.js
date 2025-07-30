@@ -1,5 +1,5 @@
 import "./arrow-button.css";
-import { shortarrow } from "../../assets/icons/icon"; // Ensure this path is correct
+import { shortarrow } from "../../assets/icons/icon"; // Replace with your actual path
 
 class ArrowButton extends HTMLElement {
   static get observedAttributes() {
@@ -13,12 +13,21 @@ class ArrowButton extends HTMLElement {
 
   connectedCallback() {
     this.render();
-    this.addEventListener("click", this.handleClick.bind(this));
-  }
+    this.addEventListener("click", () => {
+      const direction = this.getAttribute("direction");
+      const section = this.closest(".card-section");
+      const container = section?.querySelector(".scroll-container");
+      if (!container) return;
 
-  disconnectedCallback() {
-    // Clean up event listeners to prevent memory leaks
-    this.removeEventListener("click", this.handleClick.bind(this));
+      const offset = 300;
+      if (direction === "left") {
+        container.scrollBy({ left: -offset, behavior: "smooth" });
+      } else {
+        container.scrollBy({ left: offset, behavior: "smooth" });
+      }
+
+      updateArrowVisibility(section); // Update visibility after scroll
+    });
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -27,21 +36,13 @@ class ArrowButton extends HTMLElement {
     }
   }
 
-  handleClick() {
-    this.dispatchEvent(
-      new CustomEvent("arrow-click", {
-        detail: { direction: this.direction },
-        bubbles: true,
-        composed: true,
-      })
-    );
-  }
-
   render() {
     const isHidden = this.hasAttribute("hidden");
     this.innerHTML = `
       <button class="arrow ${this.direction}-arrow ${isHidden ? "hidden" : ""}">
-        <img src="${shortarrow}" alt="${this.direction} Arrow" class="arrow-img" />
+        <img src="${shortarrow}" alt="${
+      this.direction
+    } arrow" class="arrow-img" />
       </button>
     `;
   }
@@ -49,37 +50,25 @@ class ArrowButton extends HTMLElement {
 
 customElements.define("arrow-button", ArrowButton);
 
-// Event logic for scrolling
+// Utility to update visibility of arrows per section
+function updateArrowVisibility(section) {
+  const container = section.querySelector(".scroll-container");
+  const leftArrow = section.querySelector("arrow-button[direction='left']");
+  const rightArrow = section.querySelector("arrow-button[direction='right']");
+  const scrollLeft = container.scrollLeft;
+  const maxScroll = container.scrollWidth - container.clientWidth;
+
+  leftArrow?.toggleAttribute("hidden", scrollLeft <= 0);
+  rightArrow?.toggleAttribute("hidden", scrollLeft >= maxScroll);
+}
+
+// On page load, attach scroll listeners for all sections
 window.addEventListener("DOMContentLoaded", () => {
-  const scrollContainer = document.getElementById("cardContainer");
-  if (!scrollContainer) {
-    console.warn("Missing #cardContainer for arrow scroll.");
-    return;
-  }
+  document.querySelectorAll(".card-section").forEach((section) => {
+    const container = section.querySelector(".scroll-container");
+    if (!container) return;
 
-  // Use event delegation to handle dynamic arrow buttons
-  document.addEventListener("arrow-click", (event) => {
-    const direction = event.detail.direction;
-    if (direction === "left") {
-      scrollContainer.scrollBy({ left: -300, behavior: "smooth" });
-    } else if (direction === "right") {
-      scrollContainer.scrollBy({ left: 300, behavior: "smooth" });
-    }
+    container.addEventListener("scroll", () => updateArrowVisibility(section));
+    updateArrowVisibility(section); // Initial check
   });
-
-  // Optional: Update arrow visibility based on scroll position
-  const updateArrowVisibility = () => {
-    const leftArrow = document.querySelector("arrow-button[direction='left']");
-    const rightArrow = document.querySelector("arrow-button[direction='right']");
-    const scrollLeft = scrollContainer.scrollLeft;
-    const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
-
-    if (leftArrow && rightArrow) {
-      leftArrow.toggleAttribute("hidden", scrollLeft <= 0);
-      rightArrow.toggleAttribute("hidden", scrollLeft >= maxScroll);
-    }
-  };
-
-  scrollContainer.addEventListener("scroll", updateArrowVisibility);
-  updateArrowVisibility(); // Initial check
 });

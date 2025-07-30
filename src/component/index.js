@@ -7,3 +7,4 @@ import "./scroll-component/scrollcomponent";
 import "./arrow-button/arrow-button";
 import "./cart/cart";
 import "./simple-cart/simple-cart";
+import "./product-list-cart/product-list";
