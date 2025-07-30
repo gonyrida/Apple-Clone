@@ -11,7 +11,7 @@ export class ProductCard extends HTMLElement {
     const price = this.getAttribute("price") || "$0.00";
 
     this.innerHTML = `
-      <div class="product-card card shadow rounded-4 p-4 border-0 d-flex flex-column justify-content-between">
+      <div class="product-card card shadow rounded-4 p-4 border-0 d-flex flex-column justify-content-between" part="card-content">
         <img src="${imageSrc}" class="card-img-top mx-auto" alt="${title}" />
 
         <div class="color-options d-flex align-middle justify-content-center gap-2 p-3 mt-1">

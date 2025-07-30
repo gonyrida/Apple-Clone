@@ -1,0 +1,23 @@
+.search-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+.input-group-text {
+  background-color: transparent;
+  border: transparent;
+}
+.search-input {
+  height: 60px !important;
+  border: 1px solid #86868b;
+}
+.search-input-container input {
+  padding-left: 50px;
+}

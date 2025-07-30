@@ -8,3 +8,5 @@ import "./arrow-button/arrow-button";
 import "./cart/cart";
 import "./simple-cart/simple-cart";
 import "./product-list-cart/product-list";
+import "./search/search";
+import "./tab-product/tab-product";
