@@ -4,7 +4,6 @@ import { search, bag, bar, logo } from "../../assets/icons/icon";
 export class HeaderComponent extends HTMLElement {
   constructor() {
     super();
-    this.attachInternals?.();
     this.isMenuOpen = false;
   }
 
@@ -57,24 +56,38 @@ export class HeaderComponent extends HTMLElement {
         }
       });
 
-      // Mobile click (below LG)
+      // Click handling
       link.addEventListener("click", (e) => {
-        e.preventDefault(); // Prevent default anchor behavior
-        const linkText = link.textContent.trim(); // Get the link text (e.g., "Store")
-
+        const linkText = link.textContent.trim();
         if (window.innerWidth < 992) {
-          // Redirect to a new page with the link's content
-          window.location.href = `/dropdown-page.html?section=${encodeURIComponent(linkText)}`;
+          // Mobile: Redirect to dropdown page only if href is '#'
+          if (
+            link.href === window.location.href + "#" ||
+            link.href.includes("dropdown-page.html")
+          ) {
+            e.preventDefault();
+            window.location.href = `/dropdown-page.html?section=${encodeURIComponent(
+              linkText
+            )}`;
+          }
         } else {
-          // Desktop: Toggle dropdown as before
-          const isShown = menu.classList.contains("show");
-          this.querySelectorAll(".header-dropdown-menu.show").forEach((el) => {
-            el.classList.remove("show");
-          });
-          if (!isShown) {
-            menu.classList.add("show");
-          } else {
-            menu.classList.remove("show");
+          // Desktop: Toggle dropdown only if href is '#'
+          if (
+            link.href === window.location.href + "#" ||
+            link.href.includes("dropdown-page.html")
+          ) {
+            e.preventDefault();
+            const isShown = menu.classList.contains("show");
+            this.querySelectorAll(".header-dropdown-menu.show").forEach(
+              (el) => {
+                el.classList.remove("show");
+              }
+            );
+            if (!isShown) {
+              menu.classList.add("show");
+            } else {
+              menu.classList.remove("show");
+            }
           }
         }
       });
@@ -83,52 +96,95 @@ export class HeaderComponent extends HTMLElement {
 
   getDropdownItems(link) {
     const itemsMap = {
-      Store: ["Find a Store", "Today at Apple", "Financing Options"],
-      Mac: ["MacBook Air", "MacBook Pro", "iMac"],
-      iPhone: ["iPhone 15", "iPhone 14", "Compare Models"],
-      Watch: ["Apple Watch Series 9", "SE", "Bands"],
-      Vision: ["Apple Vision Pro", "Explore Vision", "Tech Specs"],
-      AirPods: ["AirPods Pro", "AirPods 3rd Gen", "Accessories"],
-      "TV & Home": ["Apple TV 4K", "HomePod", "Accessories"],
-      Entertainment: ["Apple Music", "Apple TV+", "Apple Arcade"],
-      Accessories: ["Cases & Covers", "Power & Cables", "Keyboards"],
-      Support: ["Support Center", "Contact Us", "Repair Status"],
+      Store: [
+        { name: "Find a Store", url: "#" },
+        { name: "Today at Apple", url: "#" },
+        { name: "Financing Options", url: "#" },
+      ],
+      Mac: [
+        { name: "MacBook Air", url: "#" },
+        { name: "MacBook Pro", url: "#" },
+        { name: "iMac", url: "#" },
+      ],
+      iPhone: [
+        { name: "iPhone 15", url: "#" },
+        { name: "iPhone 14", url: "#" },
+        { name: "Compare Models", url: "#" },
+      ],
+      Watch: [
+        { name: "Apple Watch Series 9", url: "#" },
+        { name: "SE", url: "#" },
+        { name: "Bands", url: "#" },
+      ],
+      Vision: [
+        { name: "Apple Vision Pro", url: "#" },
+        { name: "Explore Vision", url: "#" },
+        { name: "Tech Specs", url: "#" },
+      ],
+      AirPods: [
+        { name: "AirPods Pro", url: "#" },
+        { name: "AirPods 3rd Gen", url: "#" },
+        { name: "Accessories", url: "#" },
+      ],
+      "TV & Home": [
+        { name: "Apple TV 4K", url: "#" },
+        { name: "HomePod", url: "#" },
+        { name: "Accessories", url: "#" },
+      ],
+      Entertainment: [
+        { name: "Apple Music", url: "#" },
+        { name: "Apple TV+", url: "#" },
+        { name: "Apple Arcade", url: "#" },
+      ],
+      Accessories: [
+        { name: "Cases & Covers", url: "#" },
+        { name: "Power & Cables", url: "#" },
+        { name: "Keyboards", url: "#" },
+      ],
+      Support: [
+        { name: "Support Center", url: "#" },
+        { name: "Contact Us", url: "#" },
+        { name: "Repair Status", url: "#" },
+      ],
     };
 
     return (itemsMap[link] || [])
-      .map((item) => `<li><a href="#" class="nav-link">${item}</a></li>`)
+      .map(
+        (item) =>
+          `<li><a href="${item.url}" class="nav-link">${item.name}</a></li>`
+      )
       .join("");
   }
 
   renderNavLinks() {
     const links = [
-      "Store",
-      "Mac",
-      "iPhone",
-      "Watch",
-      "Vision",
-      "AirPods",
-      "TV & Home",
-      "Entertainment",
-      "Accessories",
-      "Support",
+      { name: "Store", url: "/pages/store.html" },
+      { name: "Mac", url: "/pages/mac.html" },
+      { name: "iPhone", url: "/pages/iphone.html" },
+      { name: "Watch", url: "/pages/watch.html" },
+      { name: "Vision", url: "/pages/vision.html" },
+      { name: "AirPods", url: "/pages/airpods.html" },
+      { name: "TV & Home", url: "/pages/tv-home.html" },
+      { name: "Entertainment", url: "/pages/entertainment.html" },
+      { name: "Accessories", url: "/pages/accessories.html" },
+      { name: "Support", url: "/pages/support.html" },
     ];
 
     return links
       .map(
-        (link) => `
-      <li class="nav-item dropdown-container">
-        <a class="nav-link text-black" href="#">${link}</a>
-        <div class="header-dropdown-menu">
-          <div class="container py-4">
-            <p class="mb-0 fw-semibold">Explore ${link}</p>
-            <ul class="list-unstyled mt-2">
-              ${this.getDropdownItems(link)}
-            </ul>
+        ({ name, url }) => `
+        <li class="nav-item dropdown-container">
+          <a class="nav-link text-black" href="${url}">${name}</a>
+          <div class="header-dropdown-menu">
+            <div class="container py-4">
+              <p class="mb-0 fw-semibold">Explore ${name}</p>
+              <ul class="list-unstyled mt-2">
+                ${this.getDropdownItems(name)}
+              </ul>
+            </div>
           </div>
-        </div>
-      </li>
-    `
+        </li>
+      `
       )
       .join("");
   }
@@ -138,7 +194,7 @@ export class HeaderComponent extends HTMLElement {
       <header>
         <nav class="navbar navbar-expand-lg bg-white py-2">
           <div class="container d-flex justify-content-between justify-content-lg-center align-items-center">
-            <a class="navbar-brand pt-0" href="#">
+            <a class="navbar-brand pt-0" href="../../../index.html">
               <img src="${logo}" alt="Logo" class="icon-24" />
             </a>
 
