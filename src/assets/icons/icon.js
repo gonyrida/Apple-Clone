@@ -4,4 +4,7 @@ import bar from "./lines.png";
 import logo from "./logo.png";
 import arrow from "./arrow.svg";
 import shortarrow from "./short-arrow.svg";
-export { search, bag, bar, logo, arrow, shortarrow };
+import cart from "./cart.svg";
+import packag from "./package.svg";
+import truck from "./truck.svg";
+export { search, bag, bar, logo, arrow, shortarrow, cart, packag, truck };

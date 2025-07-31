@@ -1,0 +1,24 @@
+.circle-box {
+  width: 143px;
+  height: 143px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  font-size: 2rem;
+}
+.nav-tabs .nav-link.active {
+  border: none;
+}
+@media (min-width: 768px) {
+  .row {
+    justify-content: center;
+    gap: 0;
+  }
+  .col-md-2 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
